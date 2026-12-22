@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Золота Ягода облік</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#1f6b36"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body class="locked">
+<div id="gate"><div class="box"><img src="logo.png" width="156" height="148" alt="ФГ «Золота Ягода»"><form id="gform" hidden><h1 data-t>Вхід</h1><label><span data-t>Логін</span><input id="gname" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label><span data-t>Пароль</span><input id="gpass" type="password" autocomplete="current-password" required></label><button class="p" id="gbtn" data-t>Увійти</button></form><p id="gmsg" role="alert"></p><select id="glang" aria-label="Мова / Język / Language / Sprache"><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option></select></div></div>
+<header><div class="w"><div class="top"><div class="brand"><img src="logo.png" width="84" height="80" alt="Логотип ФГ «Золота Ягода»"><span data-t>Облік господарства</span></div>
+<div class="as"><select id="lang" aria-label="Мова / Język / Language / Sprache"><option value="uk">Українська</option><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option></select><label class="as"><span data-t>Дивитись як</span> <select id="as"></select></label></div></div></div><div class="bnav"><div class="w"><nav id="nav" aria-label="Menu"></nav></div></div></header>
+<div class="demo"><div class="w row sp"><span id="sync" role="status"></span><span class="row"><b id="who"></b><button class="s" data-a="logout" data-t>Вийти</button></span></div></div>
+<main class="w" id="main"></main>
+<button class="p fab" id="fab" data-t>+ Записати</button><dialog id="dlg"></dialog><div class="toast" id="toast" role="status"></div>
+<datalist id="crops"></datalist>
+<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="cloud.js"></script><script src="app.js"></script></body></html>
