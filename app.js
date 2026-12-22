@@ -1,5 +1,6 @@
 {
 const TR={
+"Показати пароль":["Pokaż hasło","Show password","Passwort anzeigen"],
 "Логін":["Login", "Username", "Benutzername"],
 "Пароль":["Hasło", "Password", "Passwort"],
 "Увійти":["Zaloguj się", "Sign in", "Anmelden"],
@@ -802,10 +803,11 @@ document.addEventListener('change',e=>{const t=e.target,{c,id,k}=t.dataset;if(t.
 let stale=false,msg='',st=['',0];
 const gate=(t,form)=>{document.body.classList.add('locked');$('#gate').hidden=false;$('#gmsg').textContent=t?$t(t):'';$('#gform').hidden=!form;msg=t};
 const ERR={wrong:'Неправильний логін або пароль.',offline:'Немає зв’язку. Перевірте інтернет і спробуйте ще раз.',many:'Забагато спроб. Зачекайте кілька хвилин.',noaccess:'Цей користувач не має доступу до господарства.',unset:'Базу даних ще не підключено.'};
-const show=q=>{if(q=='ok'){document.body.classList.remove('locked');$('#gate').hidden=true;$('#gpass').value='';draw()}else gate(ERR[q]||'',q!='unset')};
+const show=q=>{if(q=='ok'){document.body.classList.remove('locked');$('#gate').hidden=true;$('#gpass').value='';$('#gpass').type='password';$('#gshow').checked=false;draw()}else gate(ERR[q]||'',q!='unset')};
 function stat(){const[a,n]=st;$('#sync').textContent=$t('Тестовий пілот.')+' '+(a=='ok'?$t('Усі зміни збережено.'):a=='offline'?$t('Немає зв’язку. Записи чекають на цьому пристрої')+': '+n:a=='error'?$t('Не вдалося зберегти. Спробуємо ще раз. Чекають записів')+': '+n:$t('Зберігаємо…'));$('#sync').dataset.s=a}
 const redraw=()=>{const f=document.activeElement;if($('#dlg').open||f&&/INPUT|SELECT|TEXTAREA/.test(f.tagName)&&$('#main').contains(f)){stale=true;return}stale=false;draw()};
 $('#dlg').addEventListener('close',()=>stale&&setTimeout(redraw));document.addEventListener('focusout',()=>stale&&setTimeout(redraw,50));
+$('#gshow').addEventListener('change',e=>$('#gpass').type=e.target.checked?'text':'password');
 $('#gform').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();const b=$('#gbtn');b.disabled=true;$('#gmsg').textContent=$t('Завантаження…');let q;try{q=await Cloud.login($('#gname').value,$('#gpass').value)}catch(x){q='offline'}b.disabled=false;show(q)});
 gate('Завантаження…',false);draw();
 Cloud.open({get:()=>S,blank,load:x=>{S=x||blank()},status:(a,n)=>{st=[a,n];stat()},denied:()=>show('noaccess'),
